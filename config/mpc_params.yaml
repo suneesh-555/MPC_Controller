@@ -1,0 +1,44 @@
+/**:
+  ros__parameters:
+    # MPC Core Parameters
+    mpc:
+      prediction_horizon: 20
+      control_horizon: 10
+      dt: 0.1
+      
+      # Cost weights
+      weights:
+        position: [10.0, 10.0]      # x, y position error
+        orientation: 5.0              # theta error
+        linear_velocity: 0.1          # control effort - linear
+        angular_velocity: 0.1         # control effort - angular
+        terminal: 1.0                 # terminal cost weight
+      
+      # Constraints
+      constraints:
+        max_linear_velocity: 0.5      # m/s
+        min_linear_velocity: -0.3     # m/s
+        max_angular_velocity: 1.0     # rad/s
+        min_angular_velocity: -1.0    # rad/s
+        max_linear_acceleration: 0.3  # m/s^2
+        max_angular_acceleration: 1.0 # rad/s^2
+    
+    # Trajectory Parameters
+    trajectory:
+      type: "circle"                  # circle, square, figure8, point
+      radius: 2.0                      # circle radius
+      speed: 0.2                        # trajectory speed
+      
+    # Solver Parameters
+    solver:
+      type: "grid_search"              # grid_search, qp, gradient
+      max_iterations: 1000
+      tolerance: 1e-4
+      verbose: false
+    
+    # Logging
+    logging:
+      enable_console: true
+      enable_file: true
+      log_directory: "logs"
+      log_level: "info"                # debug, info, warn, error
